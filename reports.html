@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports & Export — Insurer Fallback Portal</title>
+  <link rel="stylesheet" href="css/globals.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/queue.css">
+  <link rel="stylesheet" href="css/case-detail.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <header class="topbar" id="topbar"></header>
+    <main class="main-content">
+      <div class="queue-toolbar">
+        <p class="queue-toolbar__info">Portal activity summary for <strong>Qatar Insurance Company</strong></p>
+        <div class="btn-group">
+          <button class="btn btn--outline" id="export-csv"><i data-lucide="download"></i> Export CSV</button>
+          <button class="btn btn--outline" id="export-pdf"><i data-lucide="file-text"></i> Export PDF</button>
+        </div>
+      </div>
+
+      <div class="reports-grid" id="reports-grid"></div>
+
+      <div class="content-stack">
+        <div class="card">
+        <div class="card__header">
+          <h2 class="card__title">Document Rejection Reasons</h2>
+        </div>
+        <div class="card__body">
+          <div class="table-wrapper">
+            <table class="data-table" id="rejection-table">
+              <thead>
+                <tr>
+                  <th>Reason</th>
+                  <th>Count</th>
+                </tr>
+              </thead>
+              <tbody id="rejection-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        </div>
+
+        <div class="card">
+          <div class="card__header">
+            <h2 class="card__title">Scheduled Exports</h2>
+          </div>
+          <div class="card__body">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Email Recipients</label>
+                <input type="text" class="form-input" value="insurer@gmail.com, reports@qic.qa" readonly>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Frequency</label>
+                <select class="form-select" id="export-frequency">
+                  <option value="daily">Daily — 08:00 AST</option>
+                  <option value="weekly" selected>Weekly — Monday 08:00 AST</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn--primary" id="save-schedule">Save Schedule</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="data/policy-cases.js"></script>
+  <script src="data/claims-cases.js"></script>
+  <script src="data/document-cases.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/table.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

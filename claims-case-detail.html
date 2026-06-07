@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claims Case Detail — Insurer Fallback Portal</title>
+  <link rel="stylesheet" href="css/globals.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/case-detail.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <header class="topbar" id="topbar"></header>
+    <main class="main-content">
+      <div class="page-header">
+        <div class="page-header__left">
+          <a href="claims-queue.html" class="page-header__back">
+            <i data-lucide="arrow-left"></i> Back to Queue
+          </a>
+          <div>
+            <h1 id="case-title">Claims Case</h1>
+            <p class="text-sm text-muted" id="case-subtitle"></p>
+          </div>
+        </div>
+        <span class="badge badge--pending" id="case-status-badge"></span>
+      </div>
+
+      <div class="case-detail-layout">
+        <div class="case-main">
+          <div class="card case-section">
+            <div class="card__body">
+              <h3 class="case-section__title">Claim Summary</h3>
+              <div class="detail-grid" id="claim-summary"></div>
+              <div style="margin-top:16px;">
+                <label class="form-label">Incident Description</label>
+                <p id="incident-description" class="text-sm"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card case-section">
+            <div class="card__body">
+              <h3 class="case-section__title">Policy Verification</h3>
+              <div class="detail-grid" id="policy-verification"></div>
+            </div>
+          </div>
+
+          <div class="card case-section">
+            <div class="card__body">
+              <h3 class="case-section__title">Uploaded Evidence</h3>
+              <div class="doc-list" id="evidence-list"></div>
+              <div class="doc-preview" id="evidence-preview">
+                <div class="doc-preview__header" id="evidence-preview-title">Select evidence to preview</div>
+                <div class="doc-preview__body">
+                  <div class="doc-preview__placeholder">
+                    <i data-lucide="image"></i>
+                    <p>Evidence preview placeholder</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card case-section" id="fraud-section">
+            <div class="card__body">
+              <h3 class="case-section__title">Fraud Signals</h3>
+              <div class="detail-grid" id="risk-score-display" style="margin-bottom:16px;"></div>
+              <div class="flag-list" id="fraud-flags"></div>
+            </div>
+          </div>
+
+          <div class="card case-section">
+            <div class="card__body">
+              <h3 class="case-section__title">Adjuster Notes (Internal)</h3>
+              <div class="form-group">
+                <textarea class="form-textarea" id="adjuster-notes" rows="4" placeholder="Add internal notes..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="card case-section">
+            <div class="card__body">
+              <h3 class="case-section__title">Case History</h3>
+              <div class="timeline" id="case-history"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="decision-panel">
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">Decision Panel</h2>
+            </div>
+            <div class="card__body">
+              <div class="decision-options" id="decision-options">
+                <label class="decision-option" data-decision="approve">
+                  <input type="radio" name="decision" value="approve">
+                  <span class="decision-option__label">Approve Claim</span>
+                </label>
+                <label class="decision-option" data-decision="refer">
+                  <input type="radio" name="decision" value="refer">
+                  <span class="decision-option__label">Refer to Senior</span>
+                </label>
+                <label class="decision-option" data-decision="reject">
+                  <input type="radio" name="decision" value="reject">
+                  <span class="decision-option__label">Reject</span>
+                </label>
+                <label class="decision-option" data-decision="info">
+                  <input type="radio" name="decision" value="info">
+                  <span class="decision-option__label">Request Additional Info</span>
+                </label>
+              </div>
+
+              <div class="decision-fields" id="fields-approve">
+                <div class="form-group">
+                  <label class="form-label">Approved Amount (QR)</label>
+                  <input type="number" class="form-input" id="approved-amount">
+                </div>
+              </div>
+
+              <div class="decision-fields" id="fields-refer">
+                <div class="form-group">
+                  <label class="form-label">Senior Reviewer</label>
+                  <select class="form-select" id="senior-reviewer">
+                    <option value="">Select reviewer...</option>
+                    <option value="omar">Omar Al-Khalifi — Senior Adjuster</option>
+                    <option value="saeed">Saeed Al-Emadi — Claims Manager</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Referral Note</label>
+                  <textarea class="form-textarea" id="refer-note"></textarea>
+                </div>
+              </div>
+
+              <div class="decision-fields" id="fields-reject">
+                <div class="form-group">
+                  <label class="form-label">Rejection Reason</label>
+                  <select class="form-select" id="reject-reason">
+                    <option value="">Select reason...</option>
+                    <option value="policy_lapsed">Policy not active at incident</option>
+                    <option value="exclusion">Exclusion applies</option>
+                    <option value="fraud">Fraud suspicion</option>
+                    <option value="insufficient">Insufficient evidence</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Note (required)</label>
+                  <textarea class="form-textarea" id="reject-note"></textarea>
+                </div>
+              </div>
+
+              <div class="decision-fields" id="fields-info">
+                <div class="form-group">
+                  <label class="form-label">Missing Items</label>
+                  <div class="form-checkbox-group">
+                    <label class="form-checkbox"><input type="checkbox" value="photos"> Additional photos</label>
+                    <label class="form-checkbox"><input type="checkbox" value="police"> Police report</label>
+                    <label class="form-checkbox"><input type="checkbox" value="estimate"> Repair estimate</label>
+                    <label class="form-checkbox"><input type="checkbox" value="medical"> Medical reports</label>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Message to Customer</label>
+                  <textarea class="form-textarea" id="info-message">Dear Customer, we require additional information to process your claim. Please provide the requested documents via the VFQ app.</textarea>
+                </div>
+              </div>
+
+              <div class="decision-confirm" id="decision-confirm" style="display:none;">
+                <p id="confirm-message">Please review your decision before submitting.</p>
+                <button class="btn btn--primary" id="confirm-submit">Confirm & Submit</button>
+              </div>
+
+              <button class="btn btn--accent btn--lg" id="submit-decision" style="width:100%;">Review Decision</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="data/policy-cases.js"></script>
+  <script src="data/claims-cases.js"></script>
+  <script src="data/document-cases.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/table.js"></script>
+  <script src="js/claims-case-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document Verification — Insurer Fallback Portal</title>
+  <link rel="stylesheet" href="css/globals.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/queue.css">
+  <link rel="stylesheet" href="css/case-detail.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <header class="topbar" id="topbar"></header>
+    <main class="main-content">
+      <div class="queue-toolbar">
+        <p class="queue-toolbar__info">Showing <strong id="queue-count">0</strong> document cases</p>
+      </div>
+
+      <div class="queue-card">
+        <div class="filters-bar">
+          <div class="filter-group">
+            <label>Case Type</label>
+            <select data-filter="caseType">
+              <option value="">All Types</option>
+              <option value="Policy">Policy</option>
+              <option value="Claim">Claim</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Status</label>
+            <select data-filter="status">
+              <option value="">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Verified">Verified</option>
+            </select>
+          </div>
+          <label class="filter-checkbox">
+            <input type="checkbox" data-filter="assignedToMe"> Assigned to me
+          </label>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="data-table" id="doc-table">
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="id">Case ID <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-sort="caseType">Case Type <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-sort="customerName">Customer <span class="sort-icon">↕</span></th>
+                <th>Documents Pending</th>
+                <th class="sortable" data-sort="submittedAt">Submitted <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-sort="slaDeadline">SLA Deadline <span class="sort-icon">↕</span></th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" id="review-panel" style="display:none;">
+        <div class="card__header">
+          <h2 class="card__title" id="review-title">Document Review</h2>
+          <button class="btn btn--ghost btn--sm" id="close-review">Close</button>
+        </div>
+        <div class="card__body">
+          <div class="doc-review-layout">
+            <div>
+              <div class="doc-preview">
+                <div class="doc-preview__header" id="review-doc-name">Document Preview</div>
+                <div class="doc-preview__body">
+                  <div class="doc-preview__placeholder">
+                    <i data-lucide="file-image"></i>
+                    <p>Document image preview</p>
+                    <p class="text-xs text-muted" id="review-customer-info"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 class="case-section__title">Verification Checklist</h3>
+              <div class="doc-checklist" id="checklist">
+                <label class="doc-checklist__item"><input type="checkbox"> Name matches application</label>
+                <label class="doc-checklist__item"><input type="checkbox"> Date of birth matches</label>
+                <label class="doc-checklist__item"><input type="checkbox"> Document not expired</label>
+                <label class="doc-checklist__item"><input type="checkbox"> Document is legible</label>
+                <label class="doc-checklist__item"><input type="checkbox"> No tampering visible</label>
+              </div>
+
+              <div class="form-group" style="margin-top:16px;">
+                <label class="form-label">Rejection Reason (if applicable)</label>
+                <select class="form-select" id="doc-reject-reason">
+                  <option value="">None</option>
+                  <option value="illegible">Document illegible</option>
+                  <option value="expired">Document expired</option>
+                  <option value="mismatch">Name/DOB mismatch</option>
+                  <option value="tampering">Tampering suspected</option>
+                </select>
+              </div>
+
+              <div class="btn-group" style="margin-top:20px;">
+                <button class="btn btn--success" id="verify-doc"><i data-lucide="check"></i> Verify</button>
+                <button class="btn btn--danger" id="reject-doc"><i data-lucide="x"></i> Reject</button>
+                <button class="btn btn--outline" id="request-replacement"><i data-lucide="refresh-cw"></i> Request Replacement</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="data/policy-cases.js"></script>
+  <script src="data/claims-cases.js"></script>
+  <script src="data/document-cases.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/table.js"></script>
+  <script src="js/document-verification.js"></script>
+</body>
+</html>

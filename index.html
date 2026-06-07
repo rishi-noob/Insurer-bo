@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insurer Fallback Portal — Dashboard</title>
+  <link rel="stylesheet" href="css/globals.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <header class="topbar" id="topbar"></header>
+    <main class="main-content">
+      <div class="notice-banner" id="notice-banner"></div>
+      <div class="stats-grid" id="stats-grid"></div>
+      <div class="dashboard-grid">
+        <div class="card">
+          <div class="card__header">
+            <h2 class="card__title">SLA Countdown — Most Urgent</h2>
+          </div>
+          <div class="card__body">
+            <div class="sla-tiles" id="sla-tiles"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__header">
+            <h2 class="card__title">Recent Activity</h2>
+          </div>
+          <div class="card__body">
+            <ul class="activity-feed" id="activity-feed"></ul>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="data/policy-cases.js"></script>
+  <script src="data/claims-cases.js"></script>
+  <script src="data/document-cases.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/table.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

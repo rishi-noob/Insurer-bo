@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claims Review Queue — Insurer Fallback Portal</title>
+  <link rel="stylesheet" href="css/globals.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/queue.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <header class="topbar" id="topbar"></header>
+    <main class="main-content">
+      <div class="queue-toolbar">
+        <p class="queue-toolbar__info">Showing <strong id="queue-count">0</strong> claims</p>
+      </div>
+
+      <div class="queue-card">
+        <div class="filters-bar">
+          <div class="filter-group">
+            <label>Product Type</label>
+            <select data-filter="productType">
+              <option value="">All Products</option>
+              <option value="Motor">Motor</option>
+              <option value="Travel">Travel</option>
+              <option value="Health">Health</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Claim Type</label>
+            <select data-filter="claimType">
+              <option value="">All Types</option>
+              <option value="Accident">Accident</option>
+              <option value="Theft">Theft</option>
+              <option value="Medical">Medical</option>
+              <option value="Travel Delay">Travel Delay</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Status</label>
+            <select data-filter="status">
+              <option value="">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Approved">Approved</option>
+              <option value="Referred">Referred</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Risk Score Min</label>
+            <input type="number" data-filter="riskMin" min="0" max="100" value="0" style="width:80px;">
+          </div>
+          <div class="filter-group">
+            <label>Risk Score Max</label>
+            <input type="number" data-filter="riskMax" min="0" max="100" value="100" style="width:80px;">
+          </div>
+          <label class="filter-checkbox">
+            <input type="checkbox" data-filter="assignedToMe"> Assigned to me
+          </label>
+        </div>
+
+        <div class="bulk-bar">
+          <span class="bulk-bar__count">0 selected</span>
+          <button class="btn btn--outline btn--sm" id="bulk-export">
+            <i data-lucide="download"></i> Export Selected
+          </button>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="data-table" id="claims-table">
+            <thead>
+              <tr>
+                <th><input type="checkbox" id="select-all" class="table-checkbox"></th>
+                <th class="sortable" data-sort="id">Claim ID <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-sort="policyId">Policy ID <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-sort="customerName">Customer <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-sort="productType">Product <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-sort="claimType">Claim Type <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-sort="incidentDate">Incident Date <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-sort="claimAmount">Claim Amount <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-sort="submittedAt">Submitted <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-sort="slaDeadline">SLA Deadline <span class="sort-icon">↕</span></th>
+                <th>Status</th>
+                <th>Risk Score</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="data/policy-cases.js"></script>
+  <script src="data/claims-cases.js"></script>
+  <script src="data/document-cases.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/table.js"></script>
+  <script src="js/claims-queue.js"></script>
+</body>
+</html>

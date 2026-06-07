@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Policy Case Detail — Insurer Fallback Portal</title>
+  <link rel="stylesheet" href="css/globals.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/case-detail.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <header class="topbar" id="topbar"></header>
+    <main class="main-content">
+      <div class="page-header">
+        <div class="page-header__left">
+          <a href="policy-queue.html" class="page-header__back">
+            <i data-lucide="arrow-left"></i> Back to Queue
+          </a>
+          <div>
+            <h1 id="case-title">Policy Case</h1>
+            <p class="text-sm text-muted" id="case-subtitle"></p>
+          </div>
+        </div>
+        <span class="badge badge--pending" id="case-status-badge"></span>
+      </div>
+
+      <div class="case-detail-layout">
+        <div class="case-main">
+          <div class="card case-section">
+            <div class="card__body">
+              <h3 class="case-section__title">Customer Details</h3>
+              <div class="detail-grid" id="customer-details"></div>
+            </div>
+          </div>
+
+          <div class="card case-section" id="vehicle-section">
+            <div class="card__body">
+              <h3 class="case-section__title">Vehicle / Product Details</h3>
+              <div class="detail-grid" id="vehicle-details"></div>
+            </div>
+          </div>
+
+          <div class="card case-section">
+            <div class="card__body">
+              <h3 class="case-section__title">Quote & Premium Summary</h3>
+              <div class="detail-grid" id="quote-details"></div>
+            </div>
+          </div>
+
+          <div class="card case-section">
+            <div class="card__body">
+              <h3 class="case-section__title">Uploaded Documents</h3>
+              <div class="doc-list" id="doc-list"></div>
+              <div class="doc-preview" id="doc-preview">
+                <div class="doc-preview__header" id="doc-preview-title">Select a document to preview</div>
+                <div class="doc-preview__body">
+                  <div class="doc-preview__placeholder">
+                    <i data-lucide="file-image"></i>
+                    <p>Document preview placeholder</p>
+                  </div>
+                </div>
+                <div class="doc-preview__actions" id="doc-preview-actions" style="display:none;">
+                  <button class="btn btn--success btn--sm" data-doc-action="accept"><i data-lucide="check"></i> Accept</button>
+                  <button class="btn btn--danger btn--sm" data-doc-action="reject"><i data-lucide="x"></i> Reject</button>
+                  <button class="btn btn--outline btn--sm" data-doc-action="replace"><i data-lucide="refresh-cw"></i> Request Replacement</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card case-section" id="flags-section">
+            <div class="card__body">
+              <h3 class="case-section__title">Underwriting Flags</h3>
+              <div class="flag-list" id="underwriting-flags"></div>
+            </div>
+          </div>
+
+          <div class="card case-section">
+            <div class="card__body">
+              <h3 class="case-section__title">Case History / Audit Trail</h3>
+              <div class="timeline" id="case-history"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="decision-panel">
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">Decision Panel</h2>
+            </div>
+            <div class="card__body">
+              <div class="decision-options" id="decision-options">
+                <label class="decision-option" data-decision="approve">
+                  <input type="radio" name="decision" value="approve">
+                  <span class="decision-option__label">Approve Issuance</span>
+                </label>
+                <label class="decision-option" data-decision="reject">
+                  <input type="radio" name="decision" value="reject">
+                  <span class="decision-option__label">Reject</span>
+                </label>
+                <label class="decision-option" data-decision="info">
+                  <input type="radio" name="decision" value="info">
+                  <span class="decision-option__label">Request More Information</span>
+                </label>
+              </div>
+
+              <div class="decision-fields" id="fields-approve">
+                <div class="form-group">
+                  <label class="form-label">Policy Number</label>
+                  <input type="text" class="form-input" id="policy-number" placeholder="POL-QIC-2026-XXXX">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Effective Date</label>
+                  <input type="date" class="form-input" id="effective-date">
+                </div>
+              </div>
+
+              <div class="decision-fields" id="fields-reject">
+                <div class="form-group">
+                  <label class="form-label">Rejection Reason</label>
+                  <select class="form-select" id="reject-reason">
+                    <option value="">Select reason...</option>
+                    <option value="document">Document issue</option>
+                    <option value="underwriting">Underwriting rule</option>
+                    <option value="eligibility">Eligibility</option>
+                    <option value="fraud">Fraud suspicion</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Note (required)</label>
+                  <textarea class="form-textarea" id="reject-note" placeholder="Explain rejection reason..."></textarea>
+                </div>
+              </div>
+
+              <div class="decision-fields" id="fields-info">
+                <div class="form-group">
+                  <label class="form-label">Missing Items</label>
+                  <div class="form-checkbox-group">
+                    <label class="form-checkbox"><input type="checkbox" value="qid"> Qatar ID</label>
+                    <label class="form-checkbox"><input type="checkbox" value="licence"> Driving Licence</label>
+                    <label class="form-checkbox"><input type="checkbox" value="registration"> Vehicle Registration</label>
+                    <label class="form-checkbox"><input type="checkbox" value="inspection"> Inspection Report</label>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Message to Customer</label>
+                  <textarea class="form-textarea" id="info-message">Dear Customer, we require additional documents to process your policy application. Please upload the requested documents via the VFQ app at your earliest convenience.</textarea>
+                </div>
+              </div>
+
+              <div class="decision-confirm" id="decision-confirm" style="display:none;">
+                <p id="confirm-message">Please review your decision before submitting.</p>
+                <button class="btn btn--primary" id="confirm-submit">Confirm & Submit</button>
+              </div>
+
+              <button class="btn btn--accent btn--lg" id="submit-decision" style="width:100%;">Review Decision</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="data/policy-cases.js"></script>
+  <script src="data/claims-cases.js"></script>
+  <script src="data/document-cases.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/table.js"></script>
+  <script src="js/policy-case-detail.js"></script>
+</body>
+</html>
